@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ancient-gold: #e8d5a3;
+  --ancient-purple: #1a1638;
+  --ancient-deep-purple: #0c0a1a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #app {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Noto Serif SC', 'SimSun', serif;
+  background: #0c0a1a;
+  color: rgba(255, 255, 255, 0.9);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(232, 213, 163, 0.15);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(232, 213, 163, 0.3);
+}
+
+/* 选中文字 */
+::selection {
+  background: rgba(232, 213, 163, 0.25);
+  color: #fff;
+}
+
+/* 旧版兼容类 */
+.golden-border {
+  border: 1px solid rgba(232, 213, 163, 0.15);
+}
+
+.golden-glow {
+  box-shadow: 0 0 20px rgba(232, 213, 163, 0.08);
+}
+
+.btn-ancient {
+  transition: all 0.3s ease;
+}
+
+.input-ancient {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.85);
+  transition: all 0.2s ease;
+}
+
+.input-ancient:focus {
+  outline: none;
+  border-color: rgba(232, 213, 163, 0.3);
+}
+
+.card-ancient {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.3s ease;
+}
+
+.card-ancient:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(232, 213, 163, 0.15);
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #e8d5a3, #c9b896);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}

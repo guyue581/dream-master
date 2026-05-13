@@ -1,0 +1,57 @@
+{
+  "name": "dream-interpreter",
+  "version": "1.2.0",
+  "description": "古今解梦双轨解读桌面软件 v1.2.0（npm依赖修复+情绪追踪+词云功能）",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && electron-builder",
+    "preview": "vite preview",
+    "electron:dev": "concurrently \"vite\" \"wait-on http://localhost:5173 && electron .\"",
+    "electron:build": "vite build && electron-builder"
+  },
+  "dependencies": {
+    "@babel/runtime": "^7.24.0",
+    "axios": "^1.6.8",
+    "chart.js": "^4.5.1",
+    "electron-log": "^5.1.2",
+    "electron-store": "^8.2.0",
+    "html2canvas": "^1.4.1",
+    "jspdf": "^4.2.1",
+    "pinia": "^2.1.7",
+    "vue": "^3.4.21",
+    "vue-router": "^4.3.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.4",
+    "autoprefixer": "^10.4.19",
+    "concurrently": "^8.2.2",
+    "electron": "^29.1.6",
+    "electron-builder": "^24.13.3",
+    "postcss": "^8.4.38",
+    "tailwindcss": "^3.4.3",
+    "vite": "^5.2.8",
+    "vite-plugin-electron": "^0.28.6",
+    "vite-plugin-electron-renderer": "^0.14.5",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.dreaminterpreter.app",
+    "productName": "DreamInterpreter",
+    "directories": {
+      "output": "release-nsis"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "解梦大师",
+      "artifactName": "${productName} Setup.${ext}",
+      "uninstallDisplayName": "解梦大师"
+    }
+  }
+}
